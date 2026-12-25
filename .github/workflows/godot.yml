@@ -1,0 +1,50 @@
+name: Godot CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GODOT_VERSION: 4.4.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot
+        run: |
+          curl -fL --retry 3 "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          sudo install /tmp/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+      - name: Import and smoke test
+        shell: bash
+        run: |
+          set -o pipefail
+          godot --headless --path . --editor --import --quit 2>&1 | tee import.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' import.log
+          godot --headless --path . --fixed-fps 60 --quit-after 1800 2>&1 | tee runtime.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' runtime.log
+      - name: Install export templates
+        if: github.event_name != 'pull_request'
+        run: |
+          curl -fL --retry 3 "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o /tmp/templates.zip
+          unzip -q /tmp/templates.zip -d /tmp/templates
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          mv /tmp/templates/templates "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+      - name: Export Windows
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-release "Windows Desktop" build/ClosedCircle.exe 2>&1 | tee export.log
+          ! grep -E 'SCRIPT ERROR|ERROR:' export.log
+          test -s build/ClosedCircle.exe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs
+          path: '*.log'
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name != 'pull_request'
+        with:
+          name: ClosedCircle-Windows
+          path: build/
