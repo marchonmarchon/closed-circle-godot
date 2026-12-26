@@ -29,6 +29,8 @@ jobs:
         run: |
           timeout 540 godot --headless --script check.gd 2>&1 | tee cases.log
           if grep -E 'SCRIPT ERROR|ERROR:' cases.log; then exit 1; fi
+          grep -q "SOCIETY PASS" cases.log
+          grep -q "ENDURANCE PASS" cases.log
           grep -q 'NIGHTWATCH PASS' cases.log
       - name: Install export templates
         if: github.event_name != 'pull_request'

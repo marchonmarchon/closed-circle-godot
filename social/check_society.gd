@@ -48,3 +48,22 @@ static func run(g):
 	for key in ["lift","stairs","use","transfer","rearrange","attendance","bond","weather"]:
 		assert(tally.has(key))
 	print("SOCIETY PASS ",tally)
+
+static func endurance(g):
+	g.start_case(123,true)
+	var last=[]
+	var idle=[0,0,0,0,0,0]
+	var longest=0
+	for p in g.people: last.append(p.pos)
+	for t in range(3600):
+		g.advance(1)
+		for i in range(6):
+			var p=g.people[i]
+			idle[i]=idle[i]+1 if last[i]==p.pos else 0
+			longest=maxi(longest,idle[i])
+			last[i]=p.pos
+			assert(g._walkable(p.pos))
+			for j in range(i): assert(p.pos.distance_to(g.people[j].pos)>=25.99)
+		assert(idle.min()<120)
+		assert(longest<600)
+	print("ENDURANCE PASS ",longest," stationary seconds, ",g.groups.size()," groups")

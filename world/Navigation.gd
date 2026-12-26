@@ -2,6 +2,7 @@ extends RefCounted
 
 static func _plan(s,p: Dictionary, goal: int):
 	p.goal = goal
+	p.yielding=false
 	s.emit_event("route",s.people.find(p),[goal,p.objective])
 	var start = Vector2i((p.pos/10.0).round())
 	var destination: Vector2 = s.ROOMS[goal].get_center() + Vector2((s.people.find(p)%3-1)*56, -30 if s.people.find(p)<3 else 30)
@@ -58,6 +59,10 @@ static func _plan(s,p: Dictionary, goal: int):
 		else:
 			s.emit_event("unreachable",s.people.find(p),[goal])
 		p.blocked[goal]=s.clock
+		p.retries+=1
+		if p.retries>=2:
+			yield_space(s,p)
+			p.retries=0
 
 static func _walkable(s,v: Vector2) -> bool:
 	if v.x>=800:
@@ -78,3 +83,34 @@ static func _walkable(s,v: Vector2) -> bool:
 	for r in s.furniture:
 		if r.grow(13).has_point(v): return false
 	return true
+
+# Find a short, collision-free step that clears a threshold or a stalled queue.
+static func yield_space(s,p):
+	var best=-INF
+	var point=p.pos
+	var index=s.people.find(p)
+	var offset=Vector2(800,0) if p.pos.x>=800 else Vector2.ZERO
+	for k in range(16):
+		var direction=Vector2.RIGHT.rotated((k+index)*PI/8)
+		for distance in [12,24,36,48,60]:
+			var candidate=p.pos+direction*distance
+			if not s._walkable(candidate) or not s._walkable(candidate-direction*6): break
+			var nearest=100.0
+			for q in s.people:
+				if q.name!=p.name:
+					nearest=minf(nearest,Geometry2D.get_closest_point_to_segment(q.pos,p.pos,candidate).distance_to(q.pos))
+			if nearest<25.999: break
+			var clearance=100.0
+			for q in s.people:
+				if q.name!=p.name: clearance=minf(clearance,q.pos.distance_to(candidate))
+			var portal=90.0
+			for door in s.DOORS: portal=minf(portal,candidate.distance_to(door+offset))
+			var score=clearance+portal*0.8+distance*0.2
+			if score>best:
+				best=score
+				point=candidate
+	if point!=p.pos:
+		p.route=[point]
+		p.yielding=true
+		p.wait=0
+		s.emit_event("yield",index,[point])

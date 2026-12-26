@@ -27,6 +27,7 @@ func run():
 	assert(g.doors[2]==false)
 	assert(g.people[0].traits.size()==12 and g.people[0].mood.size()==11)
 	preload("res://social/check_society.gd").run(g)
+	preload("res://social/check_society.gd").endurance(g)
 	var cases=0
 	var totals={}
 	for n in range(101):

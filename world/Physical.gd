@@ -15,7 +15,7 @@ static func init(s):
 	s.queue=[[],[]]
 	for i in range(6):
 		var p=s.people[i]
-		p.merge({"inventory":[],"known_tools":{},"origin":"","injury":0.0,"skill":1 if i==2 else 0,"velocity":0.0,"transit":-1,"boarding":0,"buddy":-1,"trip":-1,"next_use":0,"rested":0})
+		p.merge({"inventory":[],"retries":0,"yielding":false,"known_tools":{},"origin":"","injury":0.0,"skill":1 if i==2 else 0,"velocity":0.0,"transit":-1,"boarding":0,"buddy":-1,"trip":-1,"next_use":0,"rested":0})
 	for id in range(SUPPLIES.size()):
 		var r=LOCATIONS[id]
 		s.items.append({"id":id,"type":SUPPLIES[id],"holder":-1,"owner":-1,"pos":s.ROOMS[r].get_center()+Vector2(25 if id<6 else -25,35),"condition":100,"history":[],"reserved":-1})

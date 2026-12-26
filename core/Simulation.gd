@@ -524,7 +524,7 @@ func tick(delta):
 					_plan(p,g)
 			else:
 				var target: Vector2 = p.route[0]
-				var door = DOORS.find(target)
+				var door = -1 if p.yielding else DOORS.find(target)
 				if door >= 0 and not doors[door]: continue
 				var vmax=85.0-p.injury-0.18*p.mood.exhaustion
 				if zone(p.pos)==5 and weather=="Rain": vmax*=0.75
@@ -543,12 +543,18 @@ func tick(delta):
 					if p.wait > 1.5:
 						p.route = []
 						p.wait = 1.0
+						Navigation.yield_space(self,p)
 					continue
 				p.pos = next
 				Physical.follow_items(self,p)
 				if p.pos.distance_to(target)<0.5:
 					p.route.pop_front()
 					if p.route.is_empty():
+						if p.yielding:
+							p.yielding=false
+							p.wait=0.25+i*0.12
+							continue
+						p.retries=0
 						if p.trip>=0:
 							p.transit=p.trip
 							p.boarding=24 if p.trip==1 else 50

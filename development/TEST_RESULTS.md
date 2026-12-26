@@ -3,4 +3,4 @@ Run godot --headless --script check.gd and require NIGHTWATCH PASS plus no scrip
 Local Godot 4.8, Package A. 72 investigations, 28 peaceful watches, forced rescue passed. UI scene instantiation passed.
 
 Package B. social/check_society.gd adds ten 300-second sandbox runs, inventory ownership and transfer checks, separation and geometry assertions, cross-floor perception, switchable power, door locks, saved state equality and a requirement for travel and social events. A separate headless local UI smoke test exercised switching floor, the Society dialog, save/load, investigation, questioning and verdict. See CI logs for version-specific counts.
-Local Godot 4.8 release candidate. 38 investigations and 62 peaceful watches, plus forced rescue. Ten peaceful sessions included 15 elections, six rehearsals and four concerts.
+Local Godot 4.8 after doorway repairs. 41 investigations and 59 peaceful watches, plus forced rescue. Ten peaceful sessions included 25 elections and five rehearsals. Seed 123 passed a simulated hour with a maximum of 101 consecutive stationary seconds and 17 groups.
