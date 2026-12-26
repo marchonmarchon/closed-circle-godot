@@ -7,12 +7,34 @@ func run():
 	root.add_child(g)
 	g.set_process(false)
 	g.save_path="user://test-nightwatch.save"
-	for n in range(32):
+	var cases=0
+	var totals={}
+	for n in range(33):
 		g.start_case(n)
-		for t in range(1800):
+		if n==32: g.rescue()
+		if n==0:
+			for t in range(200): g._process(0.05)
+			g._save()
+			for t in range(100): g._process(0.05)
+			var snapshot=var_to_bytes([g.people,g.history,g.rng.state])
+			g._load()
+			for t in range(100): g._process(0.05)
+			assert(snapshot==var_to_bytes([g.people,g.history,g.rng.state]))
+		for t in range(3800):
 			g._process(0.05)
-			if g.phase=="Search": break
+			if g.phase!="Watch": break
+		for e in g.history: totals[e[1]]=totals.get(e[1],0)+1
 		print(n," ",g.phase," ",g.clock," ",g.culprit," ",g.victim)
+		if g.phase=="Aftermath":
+			assert(g.culprit==-1 and g.clock>=180)
+			continue
+		assert(n!=32)
+		cases+=1
+		var killer=g.people[g.culprit]
+		assert(killer.losses>=2)
+		assert(killer.target==g.victim and killer.tool>=0 and g.owners[killer.tool]==g.culprit)
+		assert(killer.started<killer.taken and killer.taken<g.incident)
+		assert(killer.grudge[g.victim]>0 and killer.pos.distance_to(g.people[g.victim].pos)<=65)
 		if g.phase!="Search":
 			for actor in g.people: print(actor.pos)
 			quit(1)
@@ -36,5 +58,7 @@ func run():
 		g.verdict(answer[0])
 		assert(g.result_text.begins_with("Correct"))
 		await process_frame
-	print("NIGHTWATCH PASS")
+	assert(cases>0 and cases<32)
+	print(totals)
+	print("NIGHTWATCH PASS ",cases)
 	quit()

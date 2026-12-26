@@ -2,9 +2,11 @@
 
 A standalone six-person deduction game at an island weather station. Download ClosedCircle-Windows from a successful GitHub Actions run, extract the archive and launch ClosedCircle.exe. Or import project.godot with Godot 4.4.1 and press F5.
 
-Begin a watch. Select crew members, drag furniture, toggle doors and use Space to pause. Open doors if the briefing stalls. During the blackout the scene freezes. Search four rooms, compare evidence against the crew badges, question survivors and make one accusation. Save or load locally, or play another randomized case.
+A watch lasts up to three simulated minutes before radio contact returns. Select a resident, inspect Memories, move furniture, toggle doors or call a lounge meeting. Space pauses. Confirm rescue is an explicit operator override that removes the seat shortage and cancels active plans. If a death occurs, the scene freezes. Search the four rooms and question survivors before voting.
 
-The case uses a shared premise and a two-clue deduction. The culprit and victim are selected from nearby visible pairs. All participants use routine, hunger and company goals. The incident is director-triggered, not a long-term plan by an AI. The browser edition is separate.
+Each resident balances stress, social needs, hunger, grievances and personal risk. Repeated disputes can lead them to pursue a rival. They must claim a specific object near its furniture and reach the rival. They use recent sightings, can invite someone away from witnesses, trip library lights, abandon a plan or reconcile. Listeners can repeat disputes, and a lounge gathering can reduce stress if the host and audience arrive. The song is a simulated event without audio.
+
+The cast, motive and two-part badge puzzle remain fixed. Testimony and equipment traces depend on the run. Wiping a handle changes the evidence source. Canceled plans return items automatically. A watch can end peacefully. This release uses a separate v2 checkpoint and leaves the browser edition untouched.
 
 Offline by default. If DEEPSEEK_API_KEY and DEEPSEEK_MODEL are present, an optional toggle enables paid dialogue at api.deepseek.com using personality and up to five recent in-game memories. Requests can incur fees. Loading a game resets the toggle. Never commit a key.
 
