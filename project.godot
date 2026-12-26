@@ -1,10 +1,10 @@
 config_version=5
 [application]
-config/name="Closed Circle - Prototype"
+config/name="Closed Circle - Night Watch"
 run/main_scene="res://Main.tscn"
 [display]
-window/size/viewport_width=1100
-window/size/viewport_height=720
+window/size/viewport_width=1180
+window/size/viewport_height=760
 window/stretch/mode="canvas_items"
 [rendering]
 renderer/rendering_method="gl_compatibility"

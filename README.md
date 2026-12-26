@@ -1,9 +1,11 @@
-# Closed Circle — Godot 0.4 development
+# Closed Circle — Night Watch
 
-Independent four-character simulation prototype. The original browser project is unchanged. Open project.godot in Godot 4.4.1 and press F5, or download the Windows artifact from a successful Actions run.
+A standalone six-person deduction game at an island weather station. Download ClosedCircle-Windows from a successful GitHub Actions run, extract the archive and launch ClosedCircle.exe. Or import project.godot with Godot 4.4.1 and press F5.
 
-Characters have distinct social drives, routine destinations, hunger, relationships, bounded speech memories and timestamped auditory observations. Hearing uses straight-line wall and door occlusion; furniture blocks vision but not speech. Navigation uses grid A* and basic separation, not full physics.
+Begin a watch. Select crew members, drag furniture, toggle doors and use Space to pause. Open doors if the briefing stalls. During the blackout the scene freezes. Search four rooms, compare evidence against the crew badges, question survivors and make one accusation. Save or load locally, or play another randomized case.
 
-Optional dialogue: set DEEPSEEK_API_KEY and DEEPSEEK_MODEL in the launching process environment. The game sends personality and up to five recent in-game memories to api.deepseek.com only when both variables are set. Requests are asynchronous, limited to one in flight, and discarded if the participants are no longer visible or a checkpoint was restored. Offline dialogue works without credentials. Never commit API keys. Model-driven strategic decisions are not implemented.
+The case uses a shared premise and a two-clue deduction. The culprit and victim are selected from nearby visible pairs. All participants use routine, hunger and company goals. The incident is director-triggered, not a long-term plan by an AI. The browser edition is separate.
 
-Checkpoints preserve positions, furniture, social needs and observations but not exact routes or RNG state. Version 0.4 uses a separate save file. Murder mysteries, trials and full collision physics remain pending. CI performs compilation and a smoke test; interactive and behavioral verification remain separate.
+Offline by default. If DEEPSEEK_API_KEY and DEEPSEEK_MODEL are present, an optional toggle enables paid dialogue at api.deepseek.com using personality and up to five recent in-game memories. Requests can incur fees. Loading a game resets the toggle. Never commit a key.
+
+Run godot --headless --script check.gd for the seeded case tests. The Windows executable is unsigned.

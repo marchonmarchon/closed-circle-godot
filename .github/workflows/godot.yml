@@ -21,9 +21,15 @@ jobs:
         run: |
           set -o pipefail
           godot --headless --path . --editor --import --quit 2>&1 | tee import.log
-          ! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' import.log
+          if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' import.log; then exit 1; fi
           godot --headless --path . --fixed-fps 60 --quit-after 1800 2>&1 | tee runtime.log
           ! grep -E 'SCRIPT ERROR|Parse Error|ERROR:' runtime.log
+      - name: Play seeded cases
+        shell: bash
+        run: |
+          timeout 150 godot --headless --script check.gd 2>&1 | tee cases.log
+          if grep -E 'SCRIPT ERROR|ERROR:' cases.log; then exit 1; fi
+          grep -q 'NIGHTWATCH PASS' cases.log
       - name: Install export templates
         if: github.event_name != 'pull_request'
         run: |
@@ -32,11 +38,12 @@ jobs:
           mkdir -p "$HOME/.local/share/godot/export_templates"
           mv /tmp/templates/templates "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
       - name: Export Windows
+        shell: bash
         if: github.event_name != 'pull_request'
         run: |
           mkdir -p build
           godot --headless --path . --export-release "Windows Desktop" build/ClosedCircle.exe 2>&1 | tee export.log
-          ! grep -E 'SCRIPT ERROR|ERROR:' export.log
+          if grep -E 'SCRIPT ERROR|ERROR:' export.log; then exit 1; fi
           test -s build/ClosedCircle.exe
       - uses: actions/upload-artifact@v4
         if: always()
