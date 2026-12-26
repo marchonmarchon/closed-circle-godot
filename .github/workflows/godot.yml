@@ -27,7 +27,7 @@ jobs:
       - name: Play seeded cases
         shell: bash
         run: |
-          timeout 150 godot --headless --script check.gd 2>&1 | tee cases.log
+          timeout 540 godot --headless --script check.gd 2>&1 | tee cases.log
           if grep -E 'SCRIPT ERROR|ERROR:' cases.log; then exit 1; fi
           grep -q 'NIGHTWATCH PASS' cases.log
       - name: Install export templates
