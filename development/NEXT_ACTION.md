@@ -1,1 +1,1 @@
-Integrate the living world on the tested foundation and repeat the seeded suite. Retain the foundation build as a rollback point.
+Playtest crowding and meeting completion on Windows before changing the chapter. Next planned scope is Package C, varied mystery construction and independent investigations. Preserve the peaceful mode as a separate behavioral test workload.

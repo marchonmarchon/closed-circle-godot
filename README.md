@@ -2,11 +2,15 @@
 
 A standalone six-person deduction game at an island weather station. Download ClosedCircle-Windows from a successful GitHub Actions run, extract the archive and launch ClosedCircle.exe. Or import project.godot with Godot 4.4.1 and press F5.
 
-A watch lasts up to three simulated minutes before radio contact returns. Select a resident, inspect Memories, move furniture, toggle doors or call a lounge meeting. Space pauses. Confirm rescue is an explicit operator override that removes the seat shortage and cancels active plans. If a death occurs, the scene freezes. Search the four rooms and question survivors before voting.
+## Choose a mode
 
-Each resident balances stress, social needs, hunger, grievances and personal risk. Repeated disputes can lead them to pursue a rival. They must claim a specific object near its furniture and reach the rival. They use recent sightings, can invite someone away from witnesses, trip library lights, abandon a plan or reconcile. Listeners can repeat disputes, and a lounge gathering can reduce stress if the host and audience arrive. The song is a simulated event without audio.
+**Night Watch** gives the six residents three simulated minutes before radio contact. Social disputes can escalate or resolve. A resident attempting an attack must acquire equipment, reach the rival and negotiate the risk of witnesses. If someone dies, search the four downstairs records, question survivors and compare enamel and stamp before voting. Rescue all cancels active plans. The six-person cast, motive and badge puzzle are still fixed.
 
-The cast, motive and two-part badge puzzle remain fixed. Testimony and equipment traces depend on the run. Wiping a handle changes the evidence source. Canceled plans return items automatically. A watch can end peacefully. This release uses a separate v3 checkpoint and leaves the browser edition untouched.
+**Peaceful sandbox** continues without the attack system or the deadline. Residents can organize activities, elect a leader, make protection pacts and build relationships. Proposals can fail if equipment or participants are absent. Music and events are represented through simulation and dialogue, without recorded audio.
+
+## Operator controls
+
+Select a crew member and choose Inspect to see their plan, needs, scores, relationships, inventory and memories. Society lists groups and recent attendance outcomes. Both dialogs pause the simulation. Use Pause / play or Space to resume. Switch floor or Tab shows the upper deck. The upper deck includes a studio, roof terrace, bunks and radio room. Power controls the lift and library lighting. Click a downstairs door to toggle it, right-click to lock or unlock, or drag furniture within its room. Call meeting summons the crew. Save and Load use a separate v4 checkpoint, preserving earlier saves in place.
 
 Offline by default. If DEEPSEEK_API_KEY and DEEPSEEK_MODEL are present, an optional toggle enables paid dialogue at api.deepseek.com using personality and up to five recent in-game memories. Requests can incur fees. Loading a game resets the toggle. Never commit a key.
 

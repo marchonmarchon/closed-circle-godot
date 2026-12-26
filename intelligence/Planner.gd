@@ -43,8 +43,8 @@ static func routine(s,i):
 		if rank>best:
 			best=rank
 			company=memory.room
-	var preferred=ROUTINES[i]
-	var places={"eat":2,"rest":3,"read":1,"meet":company,"explore":preferred if p.room!=preferred else (p.room+s.rng.randi_range(1,3))%4}
+	var preferred=ROUTINES[i] if s.rng.randf()<0.68 else s.rng.randi_range(4,7)
+	var places={"eat":2,"rest":6,"read":1,"meet":company,"explore":preferred if p.room!=preferred else (p.room+s.rng.randi_range(1,7))%8}
 	p.scores={"eat":p.need*1.8,"rest":m.exhaustion+m.fear*0.5,"read":t.curiosity*0.35+m.boredom+t.conscientiousness*0.1,"meet":p.social+t.sociability*0.24-m.paranoia*0.3,"explore":30+t.ambition*0.1+s.rng.randf_range(0,20)}
 	var winner="explore"
 	for verb in p.scores:

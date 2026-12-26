@@ -1,7 +1,7 @@
 extends RefCounted
-const ROOMS = [Rect2(30,70,340,240),Rect2(390,70,340,240),Rect2(30,390,340,240),Rect2(390,390,340,240)]
+const ROOMS = [Rect2(30,70,340,240),Rect2(390,70,340,240),Rect2(30,390,340,240),Rect2(390,390,340,240),Rect2(830,70,340,240),Rect2(1190,70,340,240),Rect2(830,390,340,240),Rect2(1190,390,340,240)]
 
-const NAMES = ["Lounge","Library","Dining room","Infirmary"]
+const NAMES = ["Lounge","Library","Dining room","Infirmary","Studio","Roof deck","Bunks","Radio room"]
 
 const DOORS = [Vector2(200,310),Vector2(560,310),Vector2(200,390),Vector2(560,390)]
 
@@ -25,7 +25,7 @@ var rng = RandomNumberGenerator.new()
 
 var drag = -1
 
-var save_path = "user://nightwatch-v3.save"
+var save_path = "user://nightwatch-v4.save"
 
 const TRAITS = ["outgoing organizer","reserved reader","practical caretaker","curious observer","night porter","radio technician"]
 
@@ -100,3 +100,13 @@ signal dialogue(a,b)
 
 func emit_event(kind,actor,values):
 	journal.append([frame,kind,actor,values.duplicate(true)])
+
+var groups=[]
+var activities=[]
+var items=[]
+var queue=[[],[]]
+var weather="Clear"
+var power=true
+var locks=[]
+var peaceful=false
+var equipment=[]
